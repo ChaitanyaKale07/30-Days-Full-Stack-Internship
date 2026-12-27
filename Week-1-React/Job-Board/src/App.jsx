@@ -1,7 +1,7 @@
 import Header from './components/Header'
 import JobCard from './components/JobCard'
 import Footer from './components/Footer'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 function App() {
 
@@ -13,6 +13,9 @@ function App() {
   const [selectedJob, setSelectedJob] = useState("")
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
+  const [posts, setPosts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [apiError, setApiError] = useState("")
 
   const job = {
     title: "Frontend Developer",
@@ -68,6 +71,25 @@ function App() {
     setSelectedJob("")
   }
 
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/posts?_limit=5")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch posts")
+        }
+        return response.json()
+      })
+      .then((data) => {
+        setPosts(data)
+        setLoading(false)
+      })
+      .catch((error) => {
+        console.log(error)
+        setApiError("Something went wrong while fetching posts.")
+        setLoading(false)
+      })
+  }, [])
+
 return (
 <>
 <Header />
@@ -117,6 +139,30 @@ return (
         No jobs found!
       </p>
     )}
+
+    <section className="mt-10 px-6">
+      <h2 className="text-2xl font-bold mb-6">
+        Latest Posts from API
+      </h2>
+
+      {loading ? (
+        <p className="text-gray-600">Loading posts...</p>
+      ) : apiError ? (
+        <p className="text-red-600">{apiError}</p>
+      ) : (
+        posts.map((post) => (
+          <div key={post.id} className="bg-white p-4 rounded-lg shadow-md mb-4">
+            <h3 className="font-bold text-lg">
+              {post.title}
+            </h3>
+
+            <p className="text-gray-600 mt-2">
+              {post.body}
+            </p>
+          </div>
+        ))
+      )}
+    </section>
 
     <form 
       onSubmit={handleSubmit}
