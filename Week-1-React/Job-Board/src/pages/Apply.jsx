@@ -1,10 +1,22 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import jobs from '../data/jobs'
 
 function Apply() {
 
+  const [searchParams] = useSearchParams()
+
+  const jobId = searchParams.get('job')
+
+  const jobFromUrl = jobs.find(
+    (item) => item.id === Number(jobId)
+  )
+
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
-  const [selectedJob, setSelectedJob] = useState("")
+  const [selectedJob, setSelectedJob] = useState(
+    jobFromUrl ? jobFromUrl.title : ""
+  )
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
 
@@ -68,6 +80,7 @@ function Apply() {
           onChange={(e) => {
             setName(e.target.value)
             setError("")
+            setSuccess("")
           }}
           className="w-full border p-2 rounded-lg mb-4"
         />
@@ -80,6 +93,7 @@ function Apply() {
           onChange={(e) => {
             setEmail(e.target.value)
             setError("")
+            setSuccess("")
           }}
           className="w-full border p-2 rounded-lg mb-4"
         />
@@ -90,6 +104,7 @@ function Apply() {
           onChange={(e) => {
             setSelectedJob(e.target.value)
             setError("")
+            setSuccess("")
           }}
           className="w-full border p-2 rounded-lg mb-4"
         >

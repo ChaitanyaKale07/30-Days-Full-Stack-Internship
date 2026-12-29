@@ -1,6 +1,6 @@
 function Home() {
   return (
-    <div className="min-h-[300px] bg-blue-50 flex flex-col items-center justify-center text-center px-4 py-16">
+    <div className="flex-1 bg-blue-50 flex flex-col items-center justify-center text-center px-4 py-16">
       <h1 className="text-4xl font-bold text-gray-800 mb-4">
         Find Your Dream Job
       </h1>

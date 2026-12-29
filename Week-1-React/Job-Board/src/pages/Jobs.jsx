@@ -1,26 +1,10 @@
 import { useState } from 'react'
 import JobCard from '../components/JobCard'
+import jobs from '../data/jobs'
 
 function Jobs() {
 
   const [searchTerm, setSearchTerm] = useState("")
-
-  const jobs = [
-    {
-      id: 1,
-      title: "Frontend Developer",
-      company: "Microsoft",
-      location: "Pune",
-      experience: "Fresher"
-    },
-    {
-      id: 2,
-      title: "Backend Developer",
-      company: "Amazon",
-      location: "Mumbai",
-      experience: "1-2 years"
-    }
-  ]
 
   const filteredJobs = jobs.filter((item) =>
     item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -28,7 +12,7 @@ function Jobs() {
   )
 
   return (
-    <main className="min-h-screen bg-blue-50 py-12 px-4">
+    <main className="flex-1 bg-blue-50 py-12 px-4">
 
       <h1 className="text-3xl font-bold text-center mb-8">
         Available Jobs
@@ -43,7 +27,6 @@ function Jobs() {
       />
 
       <div className="flex flex-col items-center">
-
         {filteredJobs.length > 0 ? (
           filteredJobs.map((item) => (
             <JobCard key={item.id} job={item} />
@@ -53,7 +36,6 @@ function Jobs() {
             No jobs found!
           </p>
         )}
-
       </div>
 
     </main>
